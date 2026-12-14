@@ -2,7 +2,7 @@
 
 /**
  * yt-audio-service
- * חיפוש ביוטיוב + הפקת MP3 אסינכרונית - רק לסרטונים ברישיון Creative Commons.
+ * חיפוש ביוטיוב + הפקת MP3 אסינכרונית.
  */
 
 const express = require('express');
@@ -292,7 +292,7 @@ app.get('/v1/search', wrap(async (req, res) => {
     };
   });
 
-  res.json({ query: q, count: results.length, license_filter: 'creativeCommon', results });
+  res.json({ query: q, count: results.length, results });
 }));
 
 // --- יצירת משימה ---
@@ -312,10 +312,6 @@ app.post('/v1/jobs', wrap(async (req, res) => {
   const info = await ytApi('videos', { part: 'status,contentDetails,snippet', id: videoId });
   const v = info.items?.[0];
   if (!v) throw new ApiError(404, 'VIDEO_NOT_FOUND', 'הסרטון לא נמצא או שאינו ציבורי.');
-  if (v.status?.license !== 'creativeCommon') {
-    throw new ApiError(403, 'LICENSE_NOT_ALLOWED',
-      'השירות מפיק אודיו רק מסרטונים ברישיון Creative Commons. לסרטון זה יש רישיון יוטיוב רגיל.');
-  }
   if (v.snippet?.liveBroadcastContent && v.snippet.liveBroadcastContent !== 'none') {
     throw new ApiError(422, 'LIVE_NOT_SUPPORTED', 'שידורים חיים אינם נתמכים.');
   }

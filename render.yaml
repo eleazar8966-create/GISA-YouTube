@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: yt-audio-service
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: MAX_DURATION_SEC
+        value: "600"
+      - key: MAX_FILESIZE_MB
+        value: "25"
+      - key: FILE_TTL_MIN
+        value: "60"
